@@ -62,6 +62,7 @@ type Strings = {
   };
   social: { followUs: string; soon: string };
   footer: { tagline: string; explore: string; findUs: string; rights: string; credit: string };
+  // `credit` is followed directly by the developer's name, which links to their portfolio
 };
 
 export const strings: Record<Lang, Strings> = {
@@ -170,7 +171,7 @@ export const strings: Record<Lang, Strings> = {
       explore: 'Explore',
       findUs: 'Find us',
       rights: 'All rights reserved.',
-      credit: 'Developed by Ashenafi Bancha',
+      credit: 'Developed by ',
     },
   },
 
@@ -279,7 +280,7 @@ export const strings: Record<Lang, Strings> = {
       explore: 'ገጾች',
       findUs: 'ያግኙን',
       rights: 'መብቱ በሕግ የተጠበቀ ነው።',
-      credit: 'የተሠራው በአሸናፊ ባንጫ',
+      credit: 'የተሠራው በ',
     },
   },
 };

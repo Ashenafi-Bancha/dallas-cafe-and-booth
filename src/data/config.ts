@@ -112,7 +112,7 @@ type SiteConfig = {
   // Networks to show as a non-clickable placeholder until their link is added above
   socialPlaceholders: (keyof SiteConfig['socials'])[];
   // Shown in the footer credit line
-  developer: { phone: string; phoneDial: string };
+  developer: { name: Localized; portfolio: string; phone: string; phoneDial: string };
   menuIsSample: boolean;
   menu: MenuCategory[];
 };
@@ -146,7 +146,12 @@ export const siteConfig: SiteConfig = {
     telegram: null,
   },
   socialPlaceholders: ["facebook"],
-  developer: { phone: "0938103340", phoneDial: "+251938103340" },
+  developer: {
+    name: { en: "Ashenafi Bancha", am: "አሸናፊ ባንጫ" },
+    portfolio: "https://ashenafi.dev",
+    phone: "0938103340",
+    phoneDial: "+251938103340",
+  },
   menuIsSample: false,
   // Transcribed from the cafe's printed menu. Amharic names follow the printed spelling.
   menu: [

@@ -111,7 +111,16 @@ export function Footer() {
       <div className="wrap flex flex-col items-center justify-between gap-2 py-6 text-xs text-cream/45 sm:flex-row">
         <p>&copy; {new Date().getFullYear()} {t(siteConfig.name)}. {s.footer.rights}</p>
         <p>
-          {s.footer.credit} (
+          {s.footer.credit}
+          <a
+            href={siteConfig.developer.portfolio}
+            target="_blank"
+            rel="noreferrer"
+            className="text-cream/80 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
+          >
+            {t(siteConfig.developer.name)}
+          </a>{' '}
+          (
           <a href={`tel:${siteConfig.developer.phoneDial}`} className="transition-colors hover:text-gold">
             {siteConfig.developer.phone}
           </a>
