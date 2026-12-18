@@ -29,8 +29,8 @@ type Strings = {
     caption: string;
     photoAlt: string;
   };
-  // The opening-to-closing scroll scene: morning, midday, sunset, night
-  day: { title: string; photoAlt: string; chapters: { title: string; body: string }[] };
+  // The scroll scene where the light changes from morning to night. Read by screen readers only.
+  day: { title: string; photoAlt: string };
   dishes: { heading: Heading; body: string; more: string };
   menu: { eyebrow: string; heading: Heading; intro: string; hoverHint: string; sampleNote: string };
   play: {
@@ -116,12 +116,6 @@ export const strings: Record<Lang, Strings> = {
     day: {
       title: 'One day at Dallas',
       photoAlt: 'The Dallas Café pavilion seen from the lawn, from morning light to lamplight',
-      chapters: [
-        { title: 'The first pour', body: 'The curtains open at six. Fresh grass on the ground, a jebena on the coals, and the garden still quiet.' },
-        { title: 'A table in the shade', body: 'Pizza in the middle, cold juice all round, and the children already out on the lawn.' },
-        { title: 'The light turns gold', body: 'Work is done. One more macchiato, and nobody is in a hurry to leave.' },
-        { title: 'The lanterns come on', body: 'The garden glows until ten at night, and until eleven on weekends.' },
-      ],
     },
     dishes: {
       heading: { before: 'Come', accent: 'hungry.' },
@@ -244,12 +238,6 @@ export const strings: Record<Lang, Strings> = {
     day: {
       title: 'አንድ ቀን በዳላስ',
       photoAlt: 'ከሣር ሜዳው የሚታየው የዳላስ ካፌ ዳስ፣ ከጠዋት ብርሃን እስከ ምሽት መብራት',
-      chapters: [
-        { title: 'የመጀመሪያው ቡና', body: 'መጋረጃዎቹ ከጠዋቱ 12:00 ይከፈታሉ። ለምለም ሣር ተጎዝጉዞ፣ ጀበናው በከሰል ላይ ተጥዶ፣ ግቢው ገና ጸጥ ብሏል።' },
-        { title: 'በጥላው ስር ያለ ጠረጴዛ', body: 'ፒዛው መሃል ላይ፣ ቀዝቃዛ ጁስ ለሁሉም፣ ልጆቹም ሣር ሜዳው ላይ ናቸው።' },
-        { title: 'ፀሐይዋ ስትጠልቅ', body: 'ሥራ አልቋል። አንድ ተጨማሪ ማኪያቶ፤ ለመሄድ የሚቸኩል የለም።' },
-        { title: 'መብራቶቹ ሲበሩ', body: 'ግቢው እስከ ምሽቱ 4:00፣ ቅዳሜና እሑድ ደግሞ እስከ 5:00 ድረስ ያበራል።' },
-      ],
     },
     dishes: {
       heading: { before: 'ሲርብዎ', accent: 'ይምጡ።' },
