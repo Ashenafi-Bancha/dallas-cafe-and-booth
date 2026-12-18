@@ -1,9 +1,10 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { Fragment, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, Baby, BookOpen, Images, MapPin, UtensilsCrossed } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { withPlainAmpersand } from './Ampersand';
+import { Fireflies } from './Fireflies';
 import { Photo } from './Photo';
 import { easeOut } from './Reveal';
 
@@ -20,7 +21,12 @@ export function HeroSection() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
-  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const reduced = useReducedMotion();
+  // Leaving the hero walks the camera in towards the pavilion while the words lift away
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '12%']);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 1.35]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -90]);
+  const textOpacity = useTransform(scrollYProgress, [0.3, 0.8], [1, 0]);
 
   return (
     <>
@@ -28,30 +34,32 @@ export function HeroSection() {
         {/* The cafe at night: a band across the top on phones that fades into the text below,
             and the full background on desktop */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[36svh] overflow-hidden lg:inset-0 lg:h-auto">
-          <motion.div
-            initial={{ scale: 1.08, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.6, ease: easeOut }}
-            style={{ y: photoY }}
-            className="h-full w-full"
-          >
-            {/* On desktop only a wide band of the tall photo shows, so it is framed on the pavilion */}
-            <Photo
-              name="cafe_night"
-              alt={s.hero.photoAlt}
-              sizes="100vw"
-              eager
-              className="h-full w-full object-cover object-[50%_58%] lg:object-[50%_62%]"
-            />
+          <motion.div style={{ y: photoY, scale: photoScale }} className="h-full w-full origin-[58%_55%]">
+            <motion.div
+              initial={{ scale: 1.18 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 3.2, ease: easeOut }}
+              className="h-full w-full"
+            >
+              {/* On desktop only a wide band of the tall photo shows, so it is framed on the pavilion */}
+              <Photo
+                name="cafe_night"
+                alt={s.hero.photoAlt}
+                sizes="100vw"
+                eager
+                className="h-full w-full object-cover object-[50%_40%] lg:object-[50%_50%]"
+              />
+            </motion.div>
           </motion.div>
           {/* Darkens the photo behind the text: from the bottom on phones, from the left on desktop */}
           <div className="absolute inset-0 bg-linear-to-t from-ink from-2% via-ink/30 via-40% to-transparent to-75% lg:bg-linear-to-r lg:from-ink/95 lg:from-0% lg:via-ink/70 lg:via-40% lg:to-transparent lg:to-80%" />
           <div className="absolute inset-x-0 bottom-0 hidden h-44 bg-linear-to-t from-ink/75 to-transparent lg:block" />
+          <Fireflies className="absolute inset-0 h-full w-full" />
           <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-ink/70 to-transparent" />
         </div>
 
         <div className="wrap flex flex-1 flex-col pt-[calc(36svh-1.25rem)] pb-4 lg:justify-center lg:pt-32 lg:pb-12">
-          <div className="lg:max-w-3xl">
+          <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:max-w-4xl">
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -62,14 +70,26 @@ export function HeroSection() {
               {s.hero.eyebrow}
             </motion.p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.45, ease: easeOut }}
-              className="font-display text-[2rem] font-light leading-[1.06] tracking-tight text-balance text-cream [text-shadow:0_2px_24px_rgb(18_14_11/0.7)] sm:text-6xl xl:text-[5.25rem]"
-            >
-              {s.hero.heading.before} <em className="text-gold">{s.hero.heading.accent}</em> {s.hero.heading.after}
-            </motion.h1>
+            <h1 className="font-display text-[2rem] font-light leading-[1.06] tracking-tight text-balance text-cream [text-shadow:0_2px_24px_rgb(18_14_11/0.7)] sm:text-6xl xl:text-[6.5rem]">
+              {/* Each part rises into place from behind its own line */}
+              {[s.hero.heading.before, s.hero.heading.accent, s.hero.heading.after].map(
+                (part, i) =>
+                  part && (
+                    <Fragment key={i}>
+                      <span className="-mx-[0.1em] -mb-[0.22em] inline-block overflow-hidden px-[0.1em] pb-[0.22em] align-bottom">
+                        <motion.span
+                          initial={{ y: '115%' }}
+                          animate={{ y: 0 }}
+                          transition={{ duration: 1.3, delay: 0.75 + i * 0.16, ease: easeOut }}
+                          className={i === 1 ? 'inline-block italic text-gold' : 'inline-block'}
+                        >
+                          {part}
+                        </motion.span>
+                      </span>{' '}
+                    </Fragment>
+                  )
+              )}
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -116,7 +136,7 @@ export function HeroSection() {
                 {s.hero.secondaryCta}
               </Link>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
 
         <motion.div

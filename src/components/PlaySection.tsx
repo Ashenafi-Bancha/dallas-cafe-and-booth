@@ -2,7 +2,7 @@ import type { PhotoName } from '../data/config';
 import { useLang } from '../i18n';
 import { withPlainAmpersand } from './Ampersand';
 import { Photo } from './Photo';
-import { Reveal } from './Reveal';
+import { FrameReveal, Reveal } from './Reveal';
 
 // Captions and alt text come from strings.ts, in this same order
 const playPhotos: PhotoName[] = ['play_castle', 'play_trampoline', 'play_slides', 'play_seesaw', 'play_swing', 'play_castle_front'];
@@ -27,20 +27,22 @@ export function PlaySection() {
 
         <div className="mt-12 grid grid-cols-1 gap-3 md:mt-16 items-start md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {playPhotos.map((photo, i) => (
-            <Reveal key={photo} delay={(i % 2) * 0.08}>
+            <div key={photo}>
               <figure>
-                <Photo
-                  name={photo}
-                  alt={s.play.items[i].alt}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="h-auto w-full"
-                />
+                <FrameReveal delay={(i % 3) * 0.1}>
+                  <Photo
+                    name={photo}
+                    alt={s.play.items[i].alt}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                </FrameReveal>
                 <figcaption className="mt-4 flex items-baseline gap-3">
                   <span className="text-xs text-gold">0{i + 1}</span>
                   <span className="font-display text-xl italic">{withPlainAmpersand(s.play.items[i].caption)}</span>
                 </figcaption>
               </figure>
-            </Reveal>
+            </div>
           ))}
         </div>
 

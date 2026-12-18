@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import type { PhotoName } from '../data/config';
 import { useLang } from '../i18n';
 import { withPlainAmpersand } from './Ampersand';
 import { Photo } from './Photo';
-import { Reveal } from './Reveal';
+import { PhotoViewer } from './PhotoViewer';
+import { FrameReveal, Reveal } from './Reveal';
 
 // Captions and alt text come from strings.ts, in this same order.
 const gallery: PhotoName[] = [
@@ -24,6 +26,7 @@ const gallery: PhotoName[] = [
 
 export function GallerySection() {
   const { s } = useLang();
+  const [viewing, setViewing] = useState<number | null>(null);
 
   return (
     <section id="gallery" className="overflow-hidden bg-espresso py-24 text-cream md:py-36">
@@ -43,23 +46,35 @@ export function GallerySection() {
             photos pack into columns. One column on phones, two on tablets, three on desktop. */}
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {gallery.map((photo, i) => (
-            <Reveal key={photo} className="mb-6 break-inside-avoid">
+            <div key={photo} className="mb-6 break-inside-avoid">
               <figure>
-                <Photo
-                  name={photo}
-                  alt={s.gallery.items[i].alt}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full"
-                />
+                <button
+                  onClick={() => setViewing(i)}
+                  aria-label={`${s.gallery.open}: ${s.gallery.items[i].caption}`}
+                  className="group block w-full cursor-zoom-in"
+                >
+                  <FrameReveal>
+                    <Photo
+                      name={photo}
+                      alt={s.gallery.items[i].alt}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="h-auto w-full transition-transform duration-1000 ease-out group-hover:scale-105"
+                    />
+                  </FrameReveal>
+                </button>
                 <figcaption className="mt-3 flex items-baseline gap-3">
                   <span className="text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>
                   <span className="font-display text-lg italic">{withPlainAmpersand(s.gallery.items[i].caption)}</span>
                 </figcaption>
               </figure>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>
+
+      {viewing !== null && (
+        <PhotoViewer photos={gallery} items={s.gallery.items} start={viewing} onClose={() => setViewing(null)} />
+      )}
     </section>
   );
 }

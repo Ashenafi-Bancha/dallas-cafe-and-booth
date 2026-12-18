@@ -54,6 +54,8 @@ export const photos = {
   play_swing: { width: 1086, height: 1448 },
   play_trampoline: { width: 1086, height: 1449 },
   quanta_firfir: { width: 900, height: 675 },
+  scene_gold: { width: 1448, height: 1086 },
+  scene_night: { width: 1448, height: 1086 },
   seating_booth: { width: 1086, height: 1448 },
   seating_canopy: { width: 1086, height: 1448 },
   seating_garden: { width: 1086, height: 1448 },

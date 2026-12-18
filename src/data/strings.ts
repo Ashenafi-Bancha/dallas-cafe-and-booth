@@ -29,6 +29,9 @@ type Strings = {
     caption: string;
     photoAlt: string;
   };
+  // The opening-to-closing scroll scene: morning, midday, sunset, night
+  day: { title: string; photoAlt: string; chapters: { title: string; body: string }[] };
+  dishes: { heading: Heading; body: string; more: string };
   menu: { eyebrow: string; heading: Heading; intro: string; hoverHint: string; sampleNote: string };
   play: {
     eyebrow: string;
@@ -41,6 +44,10 @@ type Strings = {
     eyebrow: string;
     heading: Heading;
     intro: string;
+    open: string;
+    close: string;
+    previous: string;
+    next: string;
     items: { caption: string; alt: string }[];
   };
   visit: {
@@ -106,6 +113,21 @@ export const strings: Record<Lang, Strings> = {
       caption: 'Our coffee ceremony corner',
       photoAlt: 'A carved wooden coffee stand on fresh grass with a jebena and charcoal burner',
     },
+    day: {
+      title: 'One day at Dallas',
+      photoAlt: 'The Dallas Café pavilion seen from the lawn, from morning light to lamplight',
+      chapters: [
+        { title: 'The first pour', body: 'The curtains open at six. Fresh grass on the ground, a jebena on the coals, and the garden still quiet.' },
+        { title: 'A table in the shade', body: 'Pizza in the middle, cold juice all round, and the children already out on the lawn.' },
+        { title: 'The light turns gold', body: 'Work is done. One more macchiato, and nobody is in a hurry to leave.' },
+        { title: 'The lanterns come on', body: 'The garden glows until ten at night, and until eleven on weekends.' },
+      ],
+    },
+    dishes: {
+      heading: { before: 'Come', accent: 'hungry.' },
+      body: 'Seven from the kitchen and the coffee bar, with the price beside each one.',
+      more: 'See the full menu',
+    },
     menu: {
       eyebrow: 'The menu',
       heading: { before: 'Drinks', accent: '&', after: 'bites' },
@@ -131,6 +153,10 @@ export const strings: Record<Lang, Strings> = {
       eyebrow: 'Gallery',
       heading: { before: 'The Dallas', accent: 'experience' },
       intro: 'A glimpse into our welcoming space and delicious offerings.',
+      open: 'View full screen',
+      close: 'Close',
+      previous: 'Previous photo',
+      next: 'Next photo',
       items: [
         { caption: 'The pavilion by day', alt: 'The Dallas Café pavilion with teal and white curtains, seen from the garden on a sunny day' },
         { caption: 'The pavilion at night', alt: 'The pavilion lit up at night with the garden in front' },
@@ -215,6 +241,21 @@ export const strings: Record<Lang, Strings> = {
       caption: 'የቡና ሥነ ሥርዓት ጥጋችን',
       photoAlt: 'በለምለም ሣር ላይ የተቀመጠ የተቀረጸ ረከቦት፣ ጀበና እና የከሰል ምድጃ',
     },
+    day: {
+      title: 'አንድ ቀን በዳላስ',
+      photoAlt: 'ከሣር ሜዳው የሚታየው የዳላስ ካፌ ዳስ፣ ከጠዋት ብርሃን እስከ ምሽት መብራት',
+      chapters: [
+        { title: 'የመጀመሪያው ቡና', body: 'መጋረጃዎቹ ከጠዋቱ 12:00 ይከፈታሉ። ለምለም ሣር ተጎዝጉዞ፣ ጀበናው በከሰል ላይ ተጥዶ፣ ግቢው ገና ጸጥ ብሏል።' },
+        { title: 'በጥላው ስር ያለ ጠረጴዛ', body: 'ፒዛው መሃል ላይ፣ ቀዝቃዛ ጁስ ለሁሉም፣ ልጆቹም ሣር ሜዳው ላይ ናቸው።' },
+        { title: 'ፀሐይዋ ስትጠልቅ', body: 'ሥራ አልቋል። አንድ ተጨማሪ ማኪያቶ፤ ለመሄድ የሚቸኩል የለም።' },
+        { title: 'መብራቶቹ ሲበሩ', body: 'ግቢው እስከ ምሽቱ 4:00፣ ቅዳሜና እሑድ ደግሞ እስከ 5:00 ድረስ ያበራል።' },
+      ],
+    },
+    dishes: {
+      heading: { before: 'ሲርብዎ', accent: 'ይምጡ።' },
+      body: 'ከወጥ ቤታችን እና ከቡና ጥጋችን ሰባት ምርጫዎች፣ ከነዋጋቸው።',
+      more: 'ሙሉውን ሜኑ ይመልከቱ',
+    },
     menu: {
       eyebrow: 'ሜኑ',
       heading: { before: 'መጠጦች', accent: 'እና', after: 'መክሰስ' },
@@ -240,6 +281,10 @@ export const strings: Record<Lang, Strings> = {
       eyebrow: 'ምስሎች',
       heading: { before: 'የዳላስ', accent: 'ቆይታ' },
       intro: 'ስለ ሞቅ ያለ ስፍራችን እና ጣፋጭ አቅርቦቶቻችን ጥቂት እይታ።',
+      open: 'በሙሉ ስክሪን ይመልከቱ',
+      close: 'ዝጋ',
+      previous: 'ቀዳሚ ምስል',
+      next: 'ቀጣይ ምስል',
       items: [
         { caption: 'ዳሱ በቀን', alt: 'በፀሐያማ ቀን ከአትክልት ስፍራው የሚታየው የዳላስ ካፌ ዳስ' },
         { caption: 'ዳሱ በምሽት', alt: 'በምሽት መብራት የደመቀው ዳስ እና ከፊቱ ያለው የአትክልት ስፍራ' },

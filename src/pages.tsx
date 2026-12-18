@@ -1,9 +1,12 @@
 import { useLang, usePageTitle } from './i18n';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
+import { DayScene } from './components/DayScene';
+import { DishReel } from './components/DishReel';
 import { FeaturedMenu } from './components/FeaturedMenu';
 import { PlaySection } from './components/PlaySection';
 import { GallerySection } from './components/GallerySection';
+import { OpeningCurtain } from './components/OpeningCurtain';
 import { LocationSection } from './components/LocationSection';
 
 // The landing page carries every section. The pages below show one section each,
@@ -12,8 +15,11 @@ export function HomePage() {
   usePageTitle();
   return (
     <>
+      <OpeningCurtain />
       <HeroSection />
       <AboutSection />
+      <DayScene />
+      <DishReel />
       <FeaturedMenu />
       <PlaySection />
       <GallerySection />
